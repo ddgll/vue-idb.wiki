@@ -20,13 +20,13 @@ This gives you a $db property to vue components.
 <template>
   <div>
     <h2>List</h2>
-    <input @keyup.enter="add($event.target.value); $event.target.value = '';" placeholder="Write and press enter">
+    <input @keyup.enter="add($event.target.value); $event.target.value = '';">
     <hr>
     <div>
       <ul>
         <li class="title">LOADED FROM iDB</li>
         <li v-for="test in tests">
-          {{ test.label }} <button type="button" @click="remove(test)" class="remove">&times;</button>
+          {{ test.label }} <button type="button" @click="remove(test)">&times;</button>
         </li>
       </ul>
     </div>
@@ -51,7 +51,12 @@ export default {
       this.$db.tests.toArray().then( tests => this.tests = tests )
     },
     add (value){
-      this.$db.tests.add({ id: uuid(), title: value, created_at: new Date(), updated_at: new Date() }).then(() => this.update())
+      this.$db.tests.add({ 
+        id: uuid(), 
+        title: value, 
+        created_at: new Date(), 
+        updated_at: new Date() 
+      }).then(() => this.update())
     },
     remove (test){
       this.$db.tests.where('id').eq(test.id).delete().then(() => this.update())
