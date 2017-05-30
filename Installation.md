@@ -6,7 +6,7 @@
 # Configuration
 
 To be enable to use vue-idb you have to make a bit of configuration. Here is the options object
-    ```json
+```javascript
     {
       database: 'bigtest',
       schemas: [
@@ -23,4 +23,4 @@ To be enable to use vue-idb you have to make a bit of configuration. Here is the
         }
       }
     }
-    ```
+```
