@@ -12,7 +12,8 @@ vue-idb comes with some utilities
 - filterByPromised : filter in an other thread (WebWorker)
 
 ```javascript
-import { uuid, deepFreeze, arrayMax, uuid, jsUcfirst, isEmpty, orderBy, filterBy, filterByPromised } from 'vue-idb'
+import { uuid, deepFreeze, arrayMax, uuid, jsUcfirst, isEmpty, 
+orderBy, filterBy, filterByPromised } from 'vue-idb'
 
 const uuid = uuid()
 const collection = [
