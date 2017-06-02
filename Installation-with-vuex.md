@@ -11,7 +11,15 @@ export default new VueIdb({
   database: 'test',
   schemas: [
     { tests: 'id, label, created_at, updated_at' }
-  ]
+  ],
+  options: {
+    tests: { type: 'list', primary: 'id', label: 'title', updated_at: 'updated_at' }
+  },
+  apis: {
+    bigs: {
+      all: () => axios.get('/dev/data/data.json')
+    }
+  }
 })
 ```
 Then, just import it in your store.js file :
@@ -40,55 +48,3 @@ export default new Vuex.Store({
 })
 ```
 
-This gives you a $db property to vue components.
-
-```html
-<template>
-  <div>
-    <h2>List</h2>
-    <input @keyup.enter="add($event.target.value); $event.target.value = '';">
-    <hr>
-    <div>
-      <ul>
-        <li class="title">LOADED FROM iDB</li>
-        <li v-for="test in tests">
-          {{ test.label }} <button type="button" @click="remove(test)">&times;</button>
-        </li>
-      </ul>
-    </div>
-  </div>
-</template>
-
-<script>
-import { uuid } from 'vue-idb'
-
-export default {
-  name: 'app',
-  data () {
-    return {
-      tests: []
-    }
-  },
-  mounted () {
-    this.update()
-  },
-  methods: {
-    update(){
-      this.$db.tests.toArray().then( tests => this.tests = tests )
-    },
-    add (value){
-      this.$db.tests.add({ 
-        id: uuid(), 
-        title: value, 
-        created_at: new Date(), 
-        updated_at: new Date() 
-      }).then(() => this.update())
-    },
-    remove (test){
-      this.$db.tests.where('id').eq(test.id).delete().then(() => this.update())
-    }
-  }
-}
-</script>
-
-```
