@@ -11,7 +11,7 @@ If you need a virtual scroll, you can use InfiniteList class
 
 <script>
 import { mapGetters } from 'vuex'
-import { InfiniteList } from '../src'
+import { InfiniteList } from 'vue-idb'
 
 export default {
   name: 'app',
