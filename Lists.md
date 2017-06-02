@@ -5,29 +5,29 @@ If you call a schema **tests**, all vuex getters will be called is**Tests**Loadi
 
 ## Vuex getters
 
-isTestsLoading
-isTestsLoaded
-getTestsLast
-getTestsSelection
-getTestsSelectionCollection
-getTestsSelectionCount
-isTestsInSelection
-getTests
-getTestsSorted
-getTestsFiltered
-getTestsOriginal
-getTestsSelected
-getTestsCount
-getTestsIds
-getTestsSelectable
+- isTestsLoading
+- isTestsLoaded
+- getTestsLast
+- getTestsSelection
+- getTestsSelectionCollection
+- getTestsSelectionCount
+- isTestsInSelection
+- getTests
+- getTestsSorted
+- getTestsFiltered
+- getTestsOriginal
+- getTestsSelected
+- getTestsCount
+- getTestsIds
+- getTestsSelectable
 
 ## Vuex actions
 
-testsSelect
-testsLoad
-testsAdd
-testsUpdate
-testsRemove
-testsSetSort
-testsSetFilter
-testsToggleSelection
+- testsSelect
+- testsLoad
+- testsAdd
+- testsUpdate
+- testsRemove
+- testsSetSort
+- testsSetFilter
+- testsToggleSelection
